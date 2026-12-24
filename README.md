@@ -11,8 +11,7 @@
 ## Install
 
 ```bash
-composer config repositories.farlook vcs https://github.com/farlookhq/farlook-php
-composer require farlookhq/farlook-php:0.2.0
+composer require farlookhq/farlook-php
 ```
 
 ## Connect your workspace
