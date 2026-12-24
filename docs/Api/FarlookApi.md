@@ -4,20 +4,85 @@ All URIs are relative to https://farlook.invalid, except if the operation define
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**authStatus()**](FarlookApi.md#authStatus) | **GET** /v1/auth/status | Check your API key |
 | [**batchExtract()**](FarlookApi.md#batchExtract) | **POST** /v1/batch-extract | Extract a list of public pages |
 | [**cancelJob()**](FarlookApi.md#cancelJob) | **POST** /v1/jobs/{id}/cancel | Cancel a job |
+| [**contents()**](FarlookApi.md#contents) | **POST** /v1/contents | Read archived pages |
 | [**crawl()**](FarlookApi.md#crawl) | **POST** /v1/crawl | Read a bounded set of site pages |
+| [**createMonitor()**](FarlookApi.md#createMonitor) | **POST** /v1/monitors | Schedule page or site checks |
 | [**extract()**](FarlookApi.md#extract) | **POST** /v1/extract | Turn a page into readable content |
+| [**getMonitor()**](FarlookApi.md#getMonitor) | **GET** /v1/monitors/{id} | Inspect a monitor and its pages |
 | [**job()**](FarlookApi.md#job) | **GET** /v1/jobs/{id} | Get a job and its result |
 | [**jobs()**](FarlookApi.md#jobs) | **GET** /v1/jobs | List background jobs |
 | [**logs()**](FarlookApi.md#logs) | **GET** /v1/logs | List request logs |
 | [**map()**](FarlookApi.md#map) | **POST** /v1/map | Discover page and sitemap URLs |
+| [**monitorHistory()**](FarlookApi.md#monitorHistory) | **GET** /v1/monitors/{id}/history | Read change history and alert status |
+| [**monitors()**](FarlookApi.md#monitors) | **GET** /v1/monitors | List workspace monitors |
 | [**registerWebhook()**](FarlookApi.md#registerWebhook) | **POST** /v1/jobs/{id}/webhook | Register a completion webhook |
 | [**research()**](FarlookApi.md#research) | **POST** /v1/research | Generate a source-linked report |
+| [**rewind()**](FarlookApi.md#rewind) | **POST** /v1/rewind | Inspect page history |
 | [**search()**](FarlookApi.md#search) | **POST** /v1/search | Find pages across the web |
+| [**stopMonitor()**](FarlookApi.md#stopMonitor) | **DELETE** /v1/monitors/{id} | Stop a monitor and delete its history |
 | [**usage()**](FarlookApi.md#usage) | **GET** /v1/usage | Read your workspace balance |
 | [**webhookStatus()**](FarlookApi.md#webhookStatus) | **GET** /v1/jobs/{id}/webhook | Read webhook delivery status |
 
+
+## `authStatus()`
+
+```php
+authStatus(): \Farlook\Model\AuthStatus200Response
+```
+
+Check your API key
+
+Verify an active workspace API key and list its permissions. Credits are null without the usage scope.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Farlook\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Farlook\Api\FarlookApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->authStatus();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FarlookApi->authStatus: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\Farlook\Model\AuthStatus200Response**](../Model/AuthStatus200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `batchExtract()`
 
@@ -46,7 +111,7 @@ $apiInstance = new Farlook\Api\FarlookApi(
     new GuzzleHttp\Client(),
     $config
 );
-$batch_extract_request = {"urls":["https://www.postgresql.org/about/"]}; // \Farlook\Model\BatchExtractRequest
+$batch_extract_request = {"urls":["https://www.postgresql.org/about/","https://www.postgresql.org/docs/"]}; // \Farlook\Model\BatchExtractRequest
 $idempotency_key = 'idempotency_key_example'; // string | Use a unique key per logical operation and reuse it for retries with identical input.
 
 try {
@@ -141,6 +206,68 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `contents()`
+
+```php
+contents($contents_request, $idempotency_key): \Farlook\Model\Contents200Response
+```
+
+Read archived pages
+
+Read up to ten known URLs by a UTC cutoff. Normalized duplicates count once. Check statuses for missing pages. Never contacts the live site. All plans use the same credit rates. The maximum cost is reserved upfront. Missing pages are free. Local fallbacks have no AI surcharge. See usage.credits for the final cost.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Farlook\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Farlook\Api\FarlookApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$contents_request = {"ids":["https://farlook.example/"],"snapshotAsOf":"2025-01-01"}; // \Farlook\Model\ContentsRequest
+$idempotency_key = 'idempotency_key_example'; // string | Use a unique key per logical operation and reuse it for retries with identical input.
+
+try {
+    $result = $apiInstance->contents($contents_request, $idempotency_key);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FarlookApi->contents: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **contents_request** | [**\Farlook\Model\ContentsRequest**](../Model/ContentsRequest.md)|  | |
+| **idempotency_key** | **string**| Use a unique key per logical operation and reuse it for retries with identical input. | [optional] |
+
+### Return type
+
+[**\Farlook\Model\Contents200Response**](../Model/Contents200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `crawl()`
 
 ```php
@@ -203,6 +330,66 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `createMonitor()`
+
+```php
+createMonitor($create_monitor_request): \Farlook\Model\CreateMonitor201Response
+```
+
+Schedule page or site checks
+
+Create up to 10 schedules per workspace. Identical settings return the existing monitor. Failed checks are free.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Farlook\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Farlook\Api\FarlookApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_monitor_request = {"url":"https://www.postgresql.org/docs/","interval_seconds":3600}; // \Farlook\Model\CreateMonitorRequest
+
+try {
+    $result = $apiInstance->createMonitor($create_monitor_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FarlookApi->createMonitor: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **create_monitor_request** | [**\Farlook\Model\CreateMonitorRequest**](../Model/CreateMonitorRequest.md)|  | |
+
+### Return type
+
+[**\Farlook\Model\CreateMonitor201Response**](../Model/CreateMonitor201Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `extract()`
 
 ```php
@@ -211,7 +398,7 @@ extract($extract_request, $idempotency_key): \Farlook\Model\Extract200Response
 
 Turn a page into readable content
 
-Fetches one public HTML page and extracts its main content. Optional schema requests structured JSON from the configured model. No JavaScript rendering, browser interactions, PDF/OCR or external-provider fallback.
+Extracts a public page or supported document, including PDFs with a text layer. A configured renderer can retry dynamic pages. Optional schema requests structured JSON after extraction. Browser actions and OCR are unavailable. Set snapshotAsOf for archive-only extraction with optional summary and highlights. All plans use the same credit rates. The maximum cost is reserved upfront. Missing pages are free. Local fallbacks have no AI surcharge. See usage.credits for the final cost.
 
 ### Example
 
@@ -259,6 +446,66 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getMonitor()`
+
+```php
+getMonitor($id): \Farlook\Model\GetMonitor200Response
+```
+
+Inspect a monitor and its pages
+
+Read the latest status, alert channels and discovered page schedules for a workspace monitor.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Farlook\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Farlook\Api\FarlookApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | Monitor ID returned by creation or listing.
+
+try {
+    $result = $apiInstance->getMonitor($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FarlookApi->getMonitor: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| Monitor ID returned by creation or listing. | |
+
+### Return type
+
+[**\Farlook\Model\GetMonitor200Response**](../Model/GetMonitor200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -519,6 +766,125 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `monitorHistory()`
+
+```php
+monitorHistory($id, $before): \Farlook\Model\MonitorHistory200Response
+```
+
+Read change history and alert status
+
+Read up to 50 changes per page from the last 365 days, newest first. Use next_before for older changes.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Farlook\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Farlook\Api\FarlookApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | Monitor ID returned by creation or listing.
+$before = 56; // int | Exclusive cursor from next_before.
+
+try {
+    $result = $apiInstance->monitorHistory($id, $before);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FarlookApi->monitorHistory: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| Monitor ID returned by creation or listing. | |
+| **before** | **int**| Exclusive cursor from next_before. | [optional] |
+
+### Return type
+
+[**\Farlook\Model\MonitorHistory200Response**](../Model/MonitorHistory200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `monitors()`
+
+```php
+monitors(): \Farlook\Model\Monitors200Response
+```
+
+List workspace monitors
+
+Read schedules and their latest check status, ordered by URL.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Farlook\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Farlook\Api\FarlookApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->monitors();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FarlookApi->monitors: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\Farlook\Model\Monitors200Response**](../Model/Monitors200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `registerWebhook()`
 
 ```php
@@ -591,7 +957,7 @@ research($research_request, $idempotency_key): \Farlook\Model\Map202Response
 
 Generate a source-linked report
 
-Searches for up to 10 source URLs for mini or 20 for pro, then extracts their main text before report generation. The maximum is reserved upfront; unused credits are returned after settlement. Up to four extractions run concurrently within a 120-second source budget. Failed sources are excluded and listed in source_errors; if none succeed, the job fails and its reservation is refunded. The model receives at most 6,000 characters per successful page. evidence_type is extracted_pages. Citation identifiers are checked; this is not independent fact verification or iterative research.
+Searches for up to 10 source URLs in either mode, then extracts their main text before report generation. The maximum is reserved upfront; unused credits are returned after settlement. Up to four extractions run concurrently within a 120-second source budget. Failed sources are excluded and listed in source_errors; if none succeed, the job fails and its reservation is refunded. The model receives at most 6,000 characters per successful page. evidence_type is extracted_pages. Citation identifiers are checked; this is not independent fact verification or iterative research.
 
 ### Example
 
@@ -645,6 +1011,68 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `rewind()`
+
+```php
+rewind($rewind_request, $idempotency_key): \Farlook\Model\Rewind200Response
+```
+
+Inspect page history
+
+Read one archived URL with snapshotAsOf. For diff add compareAsOf and formats [\"diff\"]. For recent capture dates use formats [\"timeline\"] alone. Coverage is limited to the three latest eligible collections per cutoff. All plans use the same credit rates. The maximum cost is reserved upfront. Missing pages are free. Local fallbacks have no AI surcharge. See usage.credits for the final cost.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Farlook\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Farlook\Api\FarlookApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$rewind_request = {"url":"https://farlook.example/","snapshotAsOf":"2025-01-01"}; // \Farlook\Model\RewindRequest
+$idempotency_key = 'idempotency_key_example'; // string | Use a unique key per logical operation and reuse it for retries with identical input.
+
+try {
+    $result = $apiInstance->rewind($rewind_request, $idempotency_key);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FarlookApi->rewind: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **rewind_request** | [**\Farlook\Model\RewindRequest**](../Model/RewindRequest.md)|  | |
+| **idempotency_key** | **string**| Use a unique key per logical operation and reuse it for retries with identical input. | [optional] |
+
+### Return type
+
+[**\Farlook\Model\Rewind200Response**](../Model/Rewind200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `search()`
 
 ```php
@@ -653,7 +1081,7 @@ search($search_request, $idempotency_key): \Farlook\Model\Search200Response
 
 Find pages across the web
 
-Returns ranked search results and formatted search excerpts. Basic and advanced use the same backend. Requested results are billed in blocks of ten.
+Returns up to 10 ranked search results and formatted excerpts. Basic and advanced use the same backend and price.
 
 ### Example
 
@@ -701,6 +1129,66 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `stopMonitor()`
+
+```php
+stopMonitor($id): \Farlook\Model\StopMonitor200Response
+```
+
+Stop a monitor and delete its history
+
+Permanently delete the schedule, snapshots, history and pending notifications.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Farlook\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Farlook\Api\FarlookApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | Monitor ID returned by creation or listing.
+
+try {
+    $result = $apiInstance->stopMonitor($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FarlookApi->stopMonitor: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| Monitor ID returned by creation or listing. | |
+
+### Return type
+
+[**\Farlook\Model\StopMonitor200Response**](../Model/StopMonitor200Response.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
