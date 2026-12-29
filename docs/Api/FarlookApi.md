@@ -10,6 +10,12 @@ All URIs are relative to https://farlook.invalid, except if the operation define
 | [**contents()**](FarlookApi.md#contents) | **POST** /v1/contents | Read archived pages |
 | [**crawl()**](FarlookApi.md#crawl) | **POST** /v1/crawl | Read a bounded set of site pages |
 | [**createMonitor()**](FarlookApi.md#createMonitor) | **POST** /v1/monitors | Schedule page or site checks |
+| [**dataCall()**](FarlookApi.md#dataCall) | **POST** /v1/data/{platform}/{method} | Call a Farlook Data method |
+| [**dataCategories()**](FarlookApi.md#dataCategories) | **GET** /v1/data/categories | Read Data categories |
+| [**dataMethod()**](FarlookApi.md#dataMethod) | **GET** /v1/data/methods/{platform}/{method} | Read Data method |
+| [**dataMethods()**](FarlookApi.md#dataMethods) | **GET** /v1/data/methods | Read Data methods |
+| [**dataPlatform()**](FarlookApi.md#dataPlatform) | **GET** /v1/data/platforms/{platform} | Read Data platform |
+| [**dataPlatforms()**](FarlookApi.md#dataPlatforms) | **GET** /v1/data/platforms | Read Data platforms |
 | [**extract()**](FarlookApi.md#extract) | **POST** /v1/extract | Turn a page into readable content |
 | [**getMonitor()**](FarlookApi.md#getMonitor) | **GET** /v1/monitors/{id} | Inspect a monitor and its pages |
 | [**job()**](FarlookApi.md#job) | **GET** /v1/jobs/{id} | Get a job and its result |
@@ -384,6 +390,398 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `dataCall()`
+
+```php
+dataCall($platform, $method, $request_body, $idempotency_key): array<string,mixed>
+```
+
+Call a Farlook Data method
+
+Check the scope and availability in GET /v1/data/methods/{platform}/{method}. Only methods marked Available accept live requests. Start allows 50 successful Social requests per workspace per UTC month, including pages. Reuse cursors with the same input. Replays outside the permitted retention period return 409.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Farlook\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Farlook\Api\FarlookApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$platform = 'platform_example'; // string | Platform identifier, e.g. twitter.
+$method = 'method_example'; // string | Method identifier, e.g. profile.
+$request_body = {"username":"example"}; // array<string,mixed>
+$idempotency_key = 'idempotency_key_example'; // string | Use a unique key per logical operation and reuse it for retries with identical input.
+
+try {
+    $result = $apiInstance->dataCall($platform, $method, $request_body, $idempotency_key);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FarlookApi->dataCall: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **platform** | **string**| Platform identifier, e.g. twitter. | |
+| **method** | **string**| Method identifier, e.g. profile. | |
+| **request_body** | [**array<string,mixed>**](../Model/mixed.md)|  | |
+| **idempotency_key** | **string**| Use a unique key per logical operation and reuse it for retries with identical input. | [optional] |
+
+### Return type
+
+**array<string,mixed>**
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `dataCategories()`
+
+```php
+dataCategories($category, $platform, $q, $limit, $cursor): array<string,mixed>
+```
+
+Read Data categories
+
+List the categories visible to this key. Filter by category, platform or search text.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Farlook\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Farlook\Api\FarlookApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$category = 'category_example'; // string | Catalog category.
+$platform = 'platform_example'; // string | Catalog platform.
+$q = 'q_example'; // string | Catalog q.
+$limit = 56; // int | Catalog limit.
+$cursor = 'cursor_example'; // string | Catalog cursor.
+
+try {
+    $result = $apiInstance->dataCategories($category, $platform, $q, $limit, $cursor);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FarlookApi->dataCategories: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **category** | **string**| Catalog category. | [optional] |
+| **platform** | **string**| Catalog platform. | [optional] |
+| **q** | **string**| Catalog q. | [optional] |
+| **limit** | **int**| Catalog limit. | [optional] |
+| **cursor** | **string**| Catalog cursor. | [optional] |
+
+### Return type
+
+**array<string,mixed>**
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `dataMethod()`
+
+```php
+dataMethod($platform, $method): array<string,mixed>
+```
+
+Read Data method
+
+Inspect the input and output schemas, page price, limits and examples for one method.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Farlook\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Farlook\Api\FarlookApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$platform = 'platform_example'; // string | Platform identifier.
+$method = 'method_example'; // string | Method identifier.
+
+try {
+    $result = $apiInstance->dataMethod($platform, $method);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FarlookApi->dataMethod: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **platform** | **string**| Platform identifier. | |
+| **method** | **string**| Method identifier. | |
+
+### Return type
+
+**array<string,mixed>**
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `dataMethods()`
+
+```php
+dataMethods($category, $platform, $q, $limit, $cursor): array<string,mixed>
+```
+
+Read Data methods
+
+Browse method IDs, prices and delivery status. Planned Social schemas may change before release and have no published price. Only verified entries are available.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Farlook\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Farlook\Api\FarlookApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$category = 'category_example'; // string | Catalog category.
+$platform = 'platform_example'; // string | Catalog platform.
+$q = 'q_example'; // string | Catalog q.
+$limit = 56; // int | Catalog limit.
+$cursor = 'cursor_example'; // string | Catalog cursor.
+
+try {
+    $result = $apiInstance->dataMethods($category, $platform, $q, $limit, $cursor);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FarlookApi->dataMethods: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **category** | **string**| Catalog category. | [optional] |
+| **platform** | **string**| Catalog platform. | [optional] |
+| **q** | **string**| Catalog q. | [optional] |
+| **limit** | **int**| Catalog limit. | [optional] |
+| **cursor** | **string**| Catalog cursor. | [optional] |
+
+### Return type
+
+**array<string,mixed>**
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `dataPlatform()`
+
+```php
+dataPlatform($platform): array<string,mixed>
+```
+
+Read Data platform
+
+Look up a platform and its category identifiers. Use the platform filter to list its methods.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Farlook\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Farlook\Api\FarlookApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$platform = 'platform_example'; // string | Platform identifier.
+
+try {
+    $result = $apiInstance->dataPlatform($platform);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FarlookApi->dataPlatform: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **platform** | **string**| Platform identifier. | |
+
+### Return type
+
+**array<string,mixed>**
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `dataPlatforms()`
+
+```php
+dataPlatforms($category, $platform, $q, $limit, $cursor): array<string,mixed>
+```
+
+Read Data platforms
+
+Find platforms by name or identifier.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearerAuth
+$config = Farlook\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Farlook\Api\FarlookApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$category = 'category_example'; // string | Catalog category.
+$platform = 'platform_example'; // string | Catalog platform.
+$q = 'q_example'; // string | Catalog q.
+$limit = 56; // int | Catalog limit.
+$cursor = 'cursor_example'; // string | Catalog cursor.
+
+try {
+    $result = $apiInstance->dataPlatforms($category, $platform, $q, $limit, $cursor);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FarlookApi->dataPlatforms: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **category** | **string**| Catalog category. | [optional] |
+| **platform** | **string**| Catalog platform. | [optional] |
+| **q** | **string**| Catalog q. | [optional] |
+| **limit** | **int**| Catalog limit. | [optional] |
+| **cursor** | **string**| Catalog cursor. | [optional] |
+
+### Return type
+
+**array<string,mixed>**
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
